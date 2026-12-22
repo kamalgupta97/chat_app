@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: anonymous-chat-kamalgupta97
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --prefix backend && npm ci --prefix frontend --legacy-peer-deps && npm run build --prefix frontend
+    startCommand: npm start --prefix backend
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "26.14.0"
+      - key: NODE_ENV
+        value: production

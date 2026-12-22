@@ -6,9 +6,9 @@ const {formateMessage} = require('./utils/message')
 const server = http.createServer(app)
 
 const socketio = require('socket.io')
-// const { Socket } = require('dgram')
 
-const io = socketio(server,{
+const production = process.env.NODE_ENV === "production"
+const io = socketio(server, production ? {} : {
     cors:{
         origin:"http://localhost:3000",
         methods:["GET","POST"]
@@ -53,4 +53,6 @@ io.on('connection', socket => {
     socket.on('disconnect', leave)
 })
 
-server.listen(3001, 'localhost', () => console.log('Listening on port 3001'))
+const port = Number(process.env.PORT || 3001)
+const host = production ? '0.0.0.0' : 'localhost'
+server.listen(port, host, () => console.log(`Listening on ${host}:${port}`))

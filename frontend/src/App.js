@@ -10,7 +10,7 @@ import SocketContext from './Context/SocketContext';
 
 import './App.css';
 
-const ENDPOINT ="http://localhost:3001";
+const ENDPOINT = process.env.NODE_ENV === "production" ? window.location.origin : "http://localhost:3001"
 
 const socket = socketIOClient(ENDPOINT)
 
