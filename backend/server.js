@@ -1,7 +1,7 @@
 const express = require('express')
 const http =require('http')
 const app = express()
-const {userJoin,getGroupUsers,getCurrentUser} = require('./utils/users')
+const {userJoin,getGroupUsers,userLeave} = require('./utils/users')
 const {formateMessage} = require('./utils/message')
 const server = http.createServer(app)
 
@@ -17,49 +17,40 @@ const io = socketio(server,{
 
 require('./routes')(app)
 
-const chatBotName = "Masai School"
+io.on('connection', socket => {
+    let room
+    let name
 
+    function updateMembers() {
+        io.to(room).emit('groupUsers', { group: room, users: getGroupUsers(room) })
+    }
 
-io.on('connection',(socket)=>{
-    console.log("I am connected")
+    function leave() {
+        if (!room) return
+        socket.leave(room)
+        userLeave(socket.id)
+        updateMembers()
+        room = null
+    }
 
-    // Joining the group
-    socket.on('joinGroup',({username,group})=>{
-        console.log({username,group})  
-        const user = userJoin(socket.id,username,group)
-        socket.join(user.group)
-
-        // Welcome the user to group
-        socket.emit("message",formateMessage(chatBotName,`Welcome to ${group} group`))
-
-        // Send nortification to existing members ====Broadcast
-
-        socket.broadcast.to(user.group)
-        .emit('message',formateMessage(chatBotName,`${user.username} has joined the chat`))
-
-
-         //send list of users in the group
-        io.to(group).emit('groupUsers',
-        {group,users:getGroupUsers(user.group)})
-
-        socket.on("chatMessage",message=>{
-            const user =getCurrentUser(socket.id,username,group)
-
-            io.to(user.group).emit('message',
-            formateMessage(user.username,message))
-        })
+    socket.on('joinGroup', ({ username, group } = {}) => {
+        if (typeof username !== 'string' || !username.trim() || typeof group !== 'string' || !group) return
+        leave()
+        room = group
+        name = username.trim()
+        userJoin(socket.id, name, room)
+        socket.join(room)
+        socket.emit('message', { text: `Welcome to #${room}` })
+        socket.to(room).emit('message', { text: `${name} joined the room` })
+        updateMembers()
     })
 
-
-   
-    socket.on("disconnect",()=>{
-        console.log("Client disconnected")
+    socket.on('chatMessage', text => {
+        if (!room || typeof text !== 'string' || !text.trim()) return
+        io.to(room).emit('message', { ...formateMessage(name, text.trim()), socketId: socket.id })
     })
-
+    socket.on('leaveGroup', leave)
+    socket.on('disconnect', leave)
 })
 
-const PORT = 3001;
-
-server.listen(PORT,'localhost',()=>{
-    console.log("Listening on port 3001")
-})
+server.listen(3001, 'localhost', () => console.log('Listening on port 3001'))

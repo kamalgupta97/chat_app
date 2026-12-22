@@ -1,19 +1,15 @@
-const users =[];
+const users = new Map()
 
-function userJoin(socketId,username,group){
-    const user ={socketId:socketId,username:username,group:group}
-    users.push(user);
-
-    return user;
+function userJoin(socketId, username, group) {
+    users.set(socketId, { socketId, username, group })
 }
 
-function getGroupUsers(group){
-    return users.filter(user=>user.group===group)
+function getGroupUsers(group) {
+    return Array.from(users.values()).filter(user => user.group === group)
 }
 
-function getCurrentUser(id,username,group){
-    const user = {socketId:id,username:username,group:group}
-    return user;
+function userLeave(socketId) {
+    users.delete(socketId)
 }
 
-module.exports={userJoin,getGroupUsers,getCurrentUser}
+module.exports = { userJoin, getGroupUsers, userLeave }
