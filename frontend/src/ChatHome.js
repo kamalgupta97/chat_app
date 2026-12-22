@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Layout, { Icon } from './Layout'
 import art from './conversation.svg'
 
-const rooms = ['JavaScript', 'React', 'HTML', 'CSS', 'Node', 'Express', 'MySQL', 'Mongo']
+const rooms = ['Random Shit', 'Movies', 'Music', 'Books', 'Games', 'Tech', 'Other']
 
 export default function ChatHome({ history }) {
   const [username, setUsername] = useState('')

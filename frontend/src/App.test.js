@@ -8,5 +8,5 @@ test('joins the displayed default room with a trimmed name', () => {
   render(<SocketContext.Provider value={socket}><ChatHome history={history} /></SocketContext.Provider>)
   fireEvent.change(screen.getByLabelText('Display name'), { target: { value: ' Sam ' } })
   fireEvent.click(screen.getByText('Join room'))
-  expect(history.push).toHaveBeenCalledWith('/chat', { username: 'Sam', group: 'JavaScript' })
+  expect(history.push).toHaveBeenCalledWith('/chat', { username: 'Sam', group: screen.getByLabelText('Chat room').value })
 })

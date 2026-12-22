@@ -32,7 +32,7 @@ export function useConnected() {
 export default function Layout({ children }) {
   const online = useConnected()
   return <>
-    <header><strong><img src="/mark.svg" alt="" width="38"/>Masai Chat</strong>
+    <header><strong><img src="/mark.svg" alt="" width="38"/>Anonymous Chat</strong>
       <span role="status" className={online ? 'online' : ''}>{online ? 'Connected' : 'Connecting…'}</span>
     </header>
     <main>{children}</main>
