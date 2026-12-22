@@ -1,38 +1,87 @@
-.App {
-  text-align: center;
+* { box-sizing: border-box }
+:root { --accent:#6547ed; --ink:#201d39; --muted:#68677e; --line:#e6e5ef }
+body { background:#f7f7fc; color:var(--ink) }
+.App { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column }
+header, header strong, [role=status], .field, button, .bar, .bar a, .bar h1, .person, .composer {
+  display:flex; align-items:center; gap:10px
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+header, .bar { justify-content:space-between }
+header { padding:26px 5% }
+header strong { font-size:23px; letter-spacing:-.9px }
+[role=status] { font-size:14px; font-weight:500; color:#57596e }
+[role=status]::before { content:''; width:8px; height:8px; border-radius:50%; background:#dc8b26 }
+.online::before { background:#18b47e; box-shadow:0 0 0 4px #dbf5ed }
+main { flex:1; display:grid; place-items:center; padding:24px 5% 9vh }
+.card {
+  width:100%; max-width:960px; background:white; border-radius:26px; overflow:hidden;
+  border:1px solid var(--line); box-shadow:0 18px 55px #322b7010,0 3px 8px #322b7006
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.join { display:grid; grid-template-columns:47% 53% }
+.art { display:grid; place-items:center; background:radial-gradient(ellipse,#eeeaff,#dcd4ff); position:relative }
+.art img { width:96%; position:absolute }
+.join form { padding:70px 13% }
+h1 { font-size:38px; letter-spacing:-1.6px; margin:0 }
+p { color:var(--muted); line-height:1.5; margin:9px 0 34px }
+label { display:block; font-weight:600; font-size:14px; margin:23px 0 9px }
+input,select,button { font:inherit; color:inherit; border:none; background:none }
+.field,.composer { position:relative; border:1px solid #d9d9e5; border-radius:11px }
+.field:focus-within,.composer:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px #6547ed18 }
+input,select { width:100%; min-width:0; height:52px; outline:none; padding:0 16px }
+.field input,select { padding-left:46px }
+input::placeholder { color:#86869b }
+select { appearance:none; cursor:pointer }
+.field svg { position:absolute; left:16px; color:#78778e; pointer-events:none }
+.field svg:last-child { left:auto; right:16px }
+button { justify-content:center; background:var(--accent); color:white; border-radius:11px; cursor:pointer; font-weight:600; transition:background .15s }
+.join button { width:100%; height:54px; margin-top:32px; box-shadow:0 5px 13px #6547ed29 }
+button:hover { background:#5133d7 }
+button:disabled { background:#aca0ed; cursor:default }
+.room { max-width:1100px; height:74vh; height:74dvh; display:grid; grid-template-columns:230px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto }
+.bar { grid-column:1/-1; padding:21px 26px; border-bottom:1px solid var(--line) }
+.bar h1 { font-size:23px; letter-spacing:-.6px }
+.bar svg { color:var(--accent) }
+.bar a { font-size:14px; color:var(--ink); text-decoration:none; font-weight:500 }
+.bar a:hover { color:var(--accent) }
+aside { grid-row:2/4; background:#f9f8ff; overflow:auto; padding:26px 22px; font-size:15px; border-right:1px solid var(--line) }
+aside b { color:var(--muted); font-size:13px }
+.person { margin-top:20px; overflow-wrap:anywhere }
+.person span { background:#e7e1ff; color:#5435d4; width:34px; height:34px; display:grid; place-items:center; border-radius:50%; flex:none; text-transform:uppercase; font-weight:600 }
+.messages { overflow:auto; padding:24px }
+.messages p { text-align:center; font-size:14px; margin:10px 0 22px; overflow-wrap:anywhere }
+article { width:fit-content; max-width:80%; overflow-wrap:anywhere; margin:16px 0 }
+small { color:var(--muted); display:block; margin:0 4px 6px }
+article div { background:#f1f0fa; padding:11px 16px; border-radius:16px 16px 16px 4px; line-height:1.45 }
+.mine { margin-left:auto }
+.mine small { text-align:right }
+.mine div { background:var(--accent); color:white; border-radius:16px 16px 4px }
+.composer { margin:16px 24px 24px; padding-right:6px }
+.composer button { flex:none; width:40px; height:40px }
+@media(max-width:850px) {
+  .join form { padding:48px 8% }
+  .room { grid-template-columns:175px minmax(0,1fr) }
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@media(max-width:700px) {
+  header { padding:16px 5% }
+  header strong { font-size:19px; gap:6px }
+  header img { width:31px }
+  [role=status] { font-size:12px }
+  main { padding:10px 4% 24px; grid-template-columns:minmax(0,1fr) }
+  .card { border-radius:18px }
+  .join { max-width:440px; display:block }
+  .art { height:clamp(125px,23vh,195px) }
+  .art img { height:112%; width:auto }
+  .join form { padding:26px 7% 32px }
+  h1 { font-size:29px }
+  p { font-size:14px; margin:6px 0 20px }
+  label { margin-top:16px }
+  .join button { margin-top:22px }
+  .room { height:calc(100vh - 98px); height:calc(100dvh - 98px); grid-template-columns:100%; grid-template-rows:auto auto minmax(0,1fr) auto }
+  .bar { padding:16px 12px }
+  .bar h1 { font-size:18px; gap:4px }
+  .bar a { gap:4px; font-size:13px }
+  aside { grid-row:2; display:flex; align-items:center; white-space:nowrap; gap:14px; padding:10px 14px }
+  .person { margin:0; font-size:13px; gap:5px }
+  .person span { width:24px; height:24px }
+  .messages { padding:12px }
+  .composer { margin:10px }
 }
