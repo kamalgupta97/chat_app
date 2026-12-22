@@ -1,10 +1,9 @@
 const express = require('express')
 const http =require('http')
-const cors = require('cors')
 const app = express()
 const {userJoin,getGroupUsers,getCurrentUser} = require('./utils/users')
 const {formateMessage} = require('./utils/message')
-const server = http.createServer()
+const server = http.createServer(app)
 
 const socketio = require('socket.io')
 // const { Socket } = require('dgram')
@@ -61,6 +60,6 @@ io.on('connection',(socket)=>{
 
 const PORT = 3001;
 
-server.listen(PORT,()=>{
-    console.log("Listing on port 3001")
+server.listen(PORT,'localhost',()=>{
+    console.log("Listening on port 3001")
 })
