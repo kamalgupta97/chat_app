@@ -29,3 +29,10 @@ names. The backend listens at http://localhost:3001 and allows the frontend
 origin on port 3000. Keep both terminals open and use Ctrl+C in each to stop.
 
 The React scripts enable Node's legacy OpenSSL provider for webpack 4.
+
+
+
+
+https://github.com/user-attachments/assets/31527184-610d-44c0-83c6-c6df91e7f340
+
+
